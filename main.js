@@ -165,13 +165,13 @@ function initSkillsChart() {
         radar: {
             indicator: [
                 { name: 'Python', max: 100 },
-                { name: 'Machine Learning', max: 100 },
-                { name: 'Computer Vision', max: 100 },
-                { name: 'Reinforcement Learning', max: 100 },
+                { name: 'Research', max: 100 },
                 { name: 'Algorithms', max: 100 },
-                { name: 'Software Engineering', max: 100 },
+                { name: 'Machine Learning', max: 100 },
+                { name: 'Reinforcement Learning', max: 100 },
+                { name: 'Computer Vision', max: 100 },
                 { name: 'Data Analysis', max: 100 },
-                { name: 'Research', max: 100 }
+                { name: 'Software Engineering', max: 100 }
             ],
             shape: 'polygon',
             splitNumber: 4,
@@ -198,7 +198,7 @@ function initSkillsChart() {
             name: 'Skills',
             type: 'radar',
             data: [{
-                value: [95, 90, 85, 88, 92, 80, 85, 87],
+                value: [85, 70, 75, 80, 80, 70, 80, 70],
                 name: 'Current Level',
                 areaStyle: {
                     color: 'rgba(0, 212, 255, 0.2)'
@@ -224,27 +224,45 @@ function initSkillsChart() {
     });
 }
 
-// Smooth Scrolling for Navigation
-function initSmoothScrolling() {
-    const navLinks = document.querySelectorAll('.nav-link');
+// // Smooth Scrolling for Navigation
+// function initSmoothScrolling() {
+//     const navLinks = document.querySelectorAll('.nav-link');
     
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
+//     navLinks.forEach(link => {
+//         link.addEventListener('click', function(e) {
+//             e.preventDefault();
             
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
+//             const targetId = this.getAttribute('href');
+//             const targetElement = document.querySelector(targetId);
             
-            if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 80; // Account for fixed header
+//             if (targetElement) {
+//                 const offsetTop = targetElement.offsetTop - 80; // Account for fixed header
                 
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
+//                 window.scrollTo({
+//                     top: offsetTop,
+//                     behavior: 'smooth'
+//                 });
+//             }
+//         });
+//     });
+// }
+
+function initSmoothScrolling() {
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const offsetTop = targetElement.offsetTop - 80; // fixed header
+          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        }
+      }
     });
+  });
 }
 
 // Add scroll-based navbar transparency
@@ -260,23 +278,47 @@ window.addEventListener('scroll', function() {
 });
 
 // Add loading animation for images
-document.addEventListener('DOMContentLoaded', function() {
-    const images = document.querySelectorAll('img');
+// document.addEventListener('DOMContentLoaded', function() {
+//     const images = document.querySelectorAll('img');
     
-    images.forEach(img => {
-        img.addEventListener('load', function() {
-            anime({
-                targets: this,
-                opacity: [0, 1],
-                duration: 500,
-                easing: 'easeOutQuart'
-            });
-        });
+//     images.forEach(img => {
+//         img.addEventListener('load', function() {
+//             anime({
+//                 targets: this,
+//                 opacity: [0, 1],
+//                 duration: 500,
+//                 easing: 'easeOutQuart'
+//             });
+//         });
         
-        // Set initial opacity to 0
-        img.style.opacity = '0';
-    });
+//         // Set initial opacity to 0
+//         img.style.opacity = '0';
+//     });
+// });
+document.addEventListener('DOMContentLoaded', function () {
+  const images = document.querySelectorAll('img');
+
+  images.forEach(img => {
+    const fadeIn = () => {
+      anime({
+        targets: img,
+        opacity: [0, 1],
+        duration: 500,
+        easing: 'easeOutQuart'
+      });
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      // Already loaded (cached): just show it (or animate if you want)
+      img.style.opacity = '1';      // or: img.style.opacity = '0'; requestAnimationFrame(fadeIn);
+    } else {
+      img.style.opacity = '0';
+      img.addEventListener('load', fadeIn, { once: true });
+      img.addEventListener('error', () => { img.style.opacity = '1'; }, { once: true });
+    }
+  });
 });
+
 
 // Add hover effects for buttons
 document.addEventListener('DOMContentLoaded', function() {

@@ -96,7 +96,7 @@
     <div id="particles-canvas"></div>
     
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+    <!-- <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
                 <div class="font-mono text-xl font-bold gradient-text">TV</div>
@@ -109,6 +109,20 @@
                 </div>
             </div>
         </div>
+    </nav> -->
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+        <div class="font-mono text-xl font-bold gradient-text">TV</div>
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+            <a href="projects.html"  class="nav-link text-gray-300 hover:text-white">Projects</a>
+            <a href="about.html"     class="nav-link text-gray-300 hover:text-white">About</a>
+            <a href="contact.html"   class="nav-link text-gray-300 hover:text-white">Contact</a>
+        </div>
+        </div>
+    </div>
     </nav>
 
     <!-- Hero Section -->
@@ -146,7 +160,10 @@
                 <!-- 21-Brain Project -->
                 <div class="project-card rounded-xl p-6 glow-border">
                     <div class="mb-4">
-                        <img src="resources/project-21brain.jpg" alt="21-Brain Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <!-- <img src="resources/project-21brain.jpg" alt="21-Brain Project" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="w-full h-48 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🃏🧠</span>
+                        </div>
                         <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Brain</h3>
                         <p class="text-gray-400 mb-4">Reinforcement Learning agent that learns to play Blackjack via simulation using Double Q-Learning and card counting strategies.</p>
                     </div>
@@ -164,7 +181,10 @@
                 <!-- 21-Eyes Project -->
                 <div class="project-card rounded-xl p-6 glow-border">
                     <div class="mb-4">
-                        <img src="resources/project-21eyes.jpg" alt="21-Eyes Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <!-- <img src="resources/project-21eyes.jpg" alt="21-Eyes Project" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🃏👁️</span>
+                        </div>
                         <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Eyes</h3>
                         <p class="text-gray-400 mb-4">Computer vision pipeline for Blackjack card detection using YOLO-based object detection models in challenging scenarios.</p>
                     </div>
@@ -182,7 +202,10 @@
                 <!-- Sudoku Solver -->
                 <div class="project-card rounded-xl p-6 glow-border">
                     <div class="mb-4">
-                        <img src="resources/project-sudoku.jpg" alt="Sudoku Solver" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <!-- <img src="resources/project-sudoku.jpg" alt="Sudoku Solver" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="w-full h-48 bg-gradient-to-br from-yellow-400 to-red-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🔢🧩</span>
+                        </div>
                         <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Sudoku Solver</h3>
                         <p class="text-gray-400 mb-4">CSP-based solver using constraint propagation and backtracking algorithms to solve complex Sudoku puzzles efficiently.</p>
                     </div>
@@ -246,7 +269,7 @@
                     <div class="flex flex-wrap gap-2 mb-4">
                         <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
                         <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">NLP</span>
-                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">TensorFlow</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">LLM</span>
                     </div>
                     <a href="https://github.com/TommasoVezzoli/nlp-project" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
                         View Project →
@@ -275,7 +298,7 @@
                             <div class="flex justify-between items-center">
                                 <span>Python</span>
                                 <div class="w-32 h-2 bg-gray-700 rounded-full">
-                                    <div class="w-full h-full bg-blue-500 rounded-full"></div>
+                                    <div class="w-5/6 h-full bg-blue-500 rounded-full"></div>
                                 </div>
                             </div>
                             <div class="flex justify-between items-center">
@@ -287,26 +310,25 @@
                             <div class="flex justify-between items-center">
                                 <span>SQL</span>
                                 <div class="w-32 h-2 bg-gray-700 rounded-full">
-                                    <div class="w-4/5 h-full bg-blue-500 rounded-full"></div>
+                                    <div class="w-3/4 h-full bg-blue-500 rounded-full"></div>
                                 </div>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span>R</span>
                                 <div class="w-32 h-2 bg-gray-700 rounded-full">
-                                    <div class="w-3/5 h-full bg-blue-500 rounded-full"></div>
+                                    <div class="w-3/4 h-full bg-blue-500 rounded-full"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="skill-item bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
-                        <h4 class="font-mono text-xl font-bold mb-4 text-blue-400">ML Frameworks & Tools</h4>
+                        <h4 class="font-mono text-xl font-bold mb-4 text-blue-400">Frameworks & Tools</h4>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">PyTorch</span>
                             <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">scikit-learn</span>
                             <span class="px-3 py-1 bg-green-600 rounded-full text-sm">NumPy</span>
                             <span class="px-3 py-1 bg-orange-600 rounded-full text-sm">pandas</span>
-                            <span class="px-3 py-1 bg-red-600 rounded-full text-sm">matplotlib</span>
                             <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">streamlit</span>
                             <span class="px-3 py-1 bg-gray-600 rounded-full text-sm">Git</span>
                             <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">gdb</span>
@@ -322,6 +344,7 @@
                             <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Model Evaluation</span>
                             <span class="px-3 py-1 bg-red-600 rounded-full text-sm">OOP</span>
                             <span class="px-3 py-1 bg-gray-600 rounded-full text-sm">Debugging</span>
+                            <span class="px-3 py-1 bg-cyan-600 rounded-full text-sm">Mathematics</span>
                         </div>
                     </div>
                 </div>
@@ -352,6 +375,11 @@
                                     <span class="px-2 py-1 bg-purple-600 rounded text-xs">Reinforcement Learning</span>
                                     <span class="px-2 py-1 bg-green-600 rounded text-xs">Computer Vision</span>
                                     <span class="px-2 py-1 bg-yellow-600 rounded text-xs">Cryptography</span>
+                                    <span class="px-2 py-1 bg-cyan-600 rounded text-xs">Software Engineering</span>
+                                    <span class="px-2 py-1 bg-red-600 rounded text-xs">Algorithms</span>
+                                    <span class="px-2 py-1 bg-green-600 rounded text-xs">Math for CS</span>
+                                    <span class="px-2 py-1 bg-yellow-600 rounded text-xs">Information theory</span>
+                                    <span class="px-2 py-1 bg-blue-600 rounded text-xs">Computational Neuroscience</span>
                                 </div>
                             </div>
                         </div>
@@ -373,6 +401,11 @@
                                     <span class="px-2 py-1 bg-blue-600 rounded text-xs">Algorithms</span>
                                     <span class="px-2 py-1 bg-green-600 rounded text-xs">Data Structures</span>
                                     <span class="px-2 py-1 bg-purple-600 rounded text-xs">Economics</span>
+                                    <span class="px-2 py-1 bg-yellow-600 rounded text-xs">Statistics</span>
+                                    <span class="px-2 py-1 bg-red-600 rounded text-xs">Databases</span>
+                                    <span class="px-2 py-1 bg-cyan-600 rounded text-xs">Finance</span>
+                                    <span class="px-2 py-1 bg-blue-600 rounded text-xs">Machine Learning</span>
+                                    <span class="px-2 py-1 bg-green-600 rounded text-xs">Dynamic Programming</span>
                                 </div>
                             </div>
                         </div>
