@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tommaso Vezzoli - AI & Machine Learning Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-blue: #00d4ff;
+            --secondary-cyan: #4ecdc4;
+            --text-light: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .skill-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-canvas"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-mono text-xl font-bold gradient-text">TV</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white">Projects</a>
+                    <a href="#skills" class="nav-link text-gray-300 hover:text-white">Skills</a>
+                    <a href="#education" class="nav-link text-gray-300 hover:text-white">Education</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="mb-8">
+                <img src="resources/avatar.jpg" alt="Tommaso Vezzoli" class="w-32 h-32 rounded-full mx-auto mb-6 glow-border">
+                <h1 class="font-mono text-5xl md:text-7xl font-bold mb-4">
+                    <span class="gradient-text">Tommaso Vezzoli</span>
+                </h1>
+                <div class="text-2xl md:text-3xl mb-6">
+                    <span id="typed-text" class="text-blue-400"></span>
+                </div>
+                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    MSc student in Artificial Intelligence at Bocconi University. Passionate about machine learning, 
+                    algorithm design, and backend systems. Exploring impactful roles in AI, quant research, and software engineering.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://github.com/TommasoVezzoli" target="_blank" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    GitHub
+                </a>
+                <a href="mailto:tommy.vezz@gmail.com" class="px-6 py-3 border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 21-Brain Project -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <img src="resources/project-21brain.jpg" alt="21-Brain Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Brain</h3>
+                        <p class="text-gray-400 mb-4">Reinforcement Learning agent that learns to play Blackjack via simulation using Double Q-Learning and card counting strategies.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">PyTorch</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">OpenAI Gym</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">RL</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/21-brain" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+
+                <!-- 21-Eyes Project -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <img src="resources/project-21eyes.jpg" alt="21-Eyes Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Eyes</h3>
+                        <p class="text-gray-400 mb-4">Computer vision pipeline for Blackjack card detection using YOLO-based object detection models in challenging scenarios.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">YOLO</span>
+                        <span class="px-3 py-1 bg-orange-600 rounded-full text-sm">OpenCV</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">CV</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/21-eyes" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+
+                <!-- Sudoku Solver -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <img src="resources/project-sudoku.jpg" alt="Sudoku Solver" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Sudoku Solver</h3>
+                        <p class="text-gray-400 mb-4">CSP-based solver using constraint propagation and backtracking algorithms to solve complex Sudoku puzzles efficiently.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">C</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Algorithms</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">CSP</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/Sudoku" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+
+                <!-- Wordle Solver -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-green-400 to-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">W</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Wordle Solver</h3>
+                        <p class="text-gray-400 mb-4">Entropy-based Wordle solver combining letter frequency analysis with positional constraints for optimal word guessing.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Algorithms</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Information Theory</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/wordle_solver" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+
+                <!-- ML Lab Bio -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🧬</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">MLLab Bio</h3>
+                        <p class="text-gray-400 mb-4">Machine learning projects in computational biology, exploring biological data analysis and predictive modeling techniques.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">scikit-learn</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Biology</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/MLLab-Bio" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+
+                <!-- NLP Project -->
+                <div class="project-card rounded-xl p-6 glow-border">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-indigo-400 to-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🗣️</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">NLP Political Analysis</h3>
+                        <p class="text-gray-400 mb-4">Final group project for Language Technology course analyzing political tweets using natural language processing techniques.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">NLP</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">TensorFlow</span>
+                    </div>
+                    <a href="https://github.com/TommasoVezzoli/nlp-project" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                        View Project →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Technical Skills</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Skills Radar Chart -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                    <h3 class="font-mono text-2xl font-bold mb-6 text-center text-blue-400">Skills Proficiency</h3>
+                    <div id="skills-chart" style="height: 400px;"></div>
+                </div>
+                
+                <!-- Skills Details -->
+                <div class="space-y-6">
+                    <div class="skill-item bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                        <h4 class="font-mono text-xl font-bold mb-4 text-blue-400">Programming Languages</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>Python</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full">
+                                    <div class="w-full h-full bg-blue-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>C</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full">
+                                    <div class="w-3/4 h-full bg-blue-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>SQL</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full">
+                                    <div class="w-4/5 h-full bg-blue-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>R</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full">
+                                    <div class="w-3/5 h-full bg-blue-500 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                        <h4 class="font-mono text-xl font-bold mb-4 text-blue-400">ML Frameworks & Tools</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">PyTorch</span>
+                            <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">scikit-learn</span>
+                            <span class="px-3 py-1 bg-green-600 rounded-full text-sm">NumPy</span>
+                            <span class="px-3 py-1 bg-orange-600 rounded-full text-sm">pandas</span>
+                            <span class="px-3 py-1 bg-red-600 rounded-full text-sm">matplotlib</span>
+                            <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">streamlit</span>
+                            <span class="px-3 py-1 bg-gray-600 rounded-full text-sm">Git</span>
+                            <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">gdb</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-item bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                        <h4 class="font-mono text-xl font-bold mb-4 text-blue-400">Core Concepts</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Algorithms</span>
+                            <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Reinforcement Learning</span>
+                            <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Computer Vision</span>
+                            <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Model Evaluation</span>
+                            <span class="px-3 py-1 bg-red-600 rounded-full text-sm">OOP</span>
+                            <span class="px-3 py-1 bg-gray-600 rounded-full text-sm">Debugging</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Academic Journey</h2>
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-500 to-cyan-500"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <!-- Bocconi MSc -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                                <h3 class="font-mono text-xl font-bold text-blue-400 mb-2">MSc in Artificial Intelligence</h3>
+                                <p class="text-gray-400 mb-2">Bocconi University, Milan</p>
+                                <p class="text-sm text-gray-500 mb-3">2024 - 2026 (Expected)</p>
+                                <p class="text-sm mb-3">GPA: 29.4/30</p>
+                                <div class="flex flex-wrap gap-1 justify-end">
+                                    <span class="px-2 py-1 bg-blue-600 rounded text-xs">Deep Learning</span>
+                                    <span class="px-2 py-1 bg-purple-600 rounded text-xs">Reinforcement Learning</span>
+                                    <span class="px-2 py-1 bg-green-600 rounded text-xs">Computer Vision</span>
+                                    <span class="px-2 py-1 bg-yellow-600 rounded text-xs">Cryptography</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-blue-500 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+
+                    <!-- Bocconi BSc -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-4 h-4 bg-cyan-500 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                                <h3 class="font-mono text-xl font-bold text-blue-400 mb-2">BSc in Economics and Computer Science</h3>
+                                <p class="text-gray-400 mb-2">Bocconi University, Milan</p>
+                                <p class="text-sm text-gray-500 mb-3">2021 - 2024</p>
+                                <p class="text-sm mb-3">GPA: 29.2/30 | Graduation: 110 cum laude</p>
+                                <div class="flex flex-wrap gap-1">
+                                    <span class="px-2 py-1 bg-blue-600 rounded text-xs">Algorithms</span>
+                                    <span class="px-2 py-1 bg-green-600 rounded text-xs">Data Structures</span>
+                                    <span class="px-2 py-1 bg-purple-600 rounded text-xs">Economics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nova SBE Exchange -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                                <h3 class="font-mono text-xl font-bold text-blue-400 mb-2">Exchange Program</h3>
+                                <p class="text-gray-400 mb-2">Nova SBE, Lisbon</p>
+                                <p class="text-sm text-gray-500">2023</p>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-green-500 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+
+                    <!-- High School -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-4 h-4 bg-yellow-500 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                                <h3 class="font-mono text-xl font-bold text-blue-400 mb-2">Liceo Scientifico Paolo Frisi</h3>
+                                <p class="text-gray-400 mb-2">Monza, Italy</p>
+                                <p class="text-sm text-gray-500 mb-3">2016 - 2021</p>
+                                <p class="text-sm">Final Grade: 100/100</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-mono text-4xl font-bold mb-8 gradient-text">Let's Connect</h2>
+            <p class="text-xl text-gray-400 mb-12">
+                I'm always interested in discussing AI, machine learning, and software engineering opportunities.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                    <div class="text-3xl mb-4">📧</div>
+                    <h3 class="font-mono text-lg font-bold mb-2 text-blue-400">Email</h3>
+                    <p class="text-gray-400">tommy.vezz@gmail.com</p>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                    <div class="text-3xl mb-4">🐙</div>
+                    <h3 class="font-mono text-lg font-bold mb-2 text-blue-400">GitHub</h3>
+                    <p class="text-gray-400">github.com/TommasoVezzoli</p>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-6 glow-border">
+                    <div class="text-3xl mb-4">📍</div>
+                    <h3 class="font-mono text-lg font-bold mb-2 text-blue-400">Location</h3>
+                    <p class="text-gray-400">Milan, Italy</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://github.com/TommasoVezzoli" target="_blank" class="px-8 py-3 bg-gray-800 hover:bg-gray-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    View GitHub
+                </a>
+                <a href="mailto:tommy.vezz@gmail.com" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    Send Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-500 font-mono">
+                © 2025 Tommaso Vezzoli. Built with passion for AI and machine learning.
+            </p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Tommaso Vezzoli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-blue: #00d4ff;
+            --secondary-cyan: #4ecdc4;
+            --text-light: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+        }
+        
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .contact-method {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-mono text-xl font-bold gradient-text">TV</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="projects.html" class="nav-link text-gray-300 hover:text-white">Projects</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white">About</a>
+                    <a href="contact.html" class="nav-link text-blue-400">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="font-mono text-5xl md:text-6xl font-bold mb-6 gradient-text">Get In Touch</h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-8">
+                I'm always excited to discuss AI, machine learning, and software engineering opportunities. 
+                Whether you have a project in mind, want to collaborate, or just want to chat about technology, 
+                I'd love to hear from you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Email -->
+                <div class="contact-method contact-card rounded-xl p-8 glow-border text-center">
+                    <div class="text-5xl mb-6">📧</div>
+                    <h3 class="font-mono text-2xl font-bold mb-4 text-blue-400">Email</h3>
+                    <p class="text-gray-400 mb-4">For professional inquiries and collaborations</p>
+                    <a href="mailto:tommy.vezz@gmail.com" class="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                        Send Email
+                    </a>
+                    <p class="text-sm text-gray-500 mt-4">tommy.vezz@gmail.com</p>
+                </div>
+
+                <!-- GitHub -->
+                <div class="contact-method contact-card rounded-xl p-8 glow-border text-center">
+                    <div class="text-5xl mb-6">🐙</div>
+                    <h3 class="font-mono text-2xl font-bold mb-4 text-blue-400">GitHub</h3>
+                    <p class="text-gray-400 mb-4">Explore my code and projects</p>
+                    <a href="https://github.com/TommasoVezzoli" target="_blank" class="inline-block px-6 py-3 bg-gray-800 hover:bg-gray-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                        View Profile
+                    </a>
+                    <p class="text-sm text-gray-500 mt-4">github.com/TommasoVezzoli</p>
+                </div>
+
+                <!-- Academic Email -->
+                <div class="contact-method contact-card rounded-xl p-8 glow-border text-center">
+                    <div class="text-5xl mb-6">🎓</div>
+                    <h3 class="font-mono text-2xl font-bold mb-4 text-blue-400">Academic</h3>
+                    <p class="text-gray-400 mb-4">For academic and research purposes</p>
+                    <a href="mailto:tommaso.vezzoli@studbocconi.it" class="inline-block px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                        Academic Email
+                    </a>
+                    <p class="text-sm text-gray-500 mt-4">tommaso.vezzoli@studbocconi.it</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="pb-16">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                <h2 class="font-mono text-3xl font-bold text-center mb-8 gradient-text">Send a Message</h2>
+                
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold mb-2 text-blue-400">Name</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="form-input w-full px-4 py-3 rounded-lg" 
+                                   placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-2 text-blue-400">Email</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="form-input w-full px-4 py-3 rounded-lg" 
+                                   placeholder="your.email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="subject" class="block text-sm font-semibold mb-2 text-blue-400">Subject</label>
+                        <input type="text" id="subject" name="subject" required 
+                               class="form-input w-full px-4 py-3 rounded-lg" 
+                               placeholder="What's this about?">
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-semibold mb-2 text-blue-400">Message</label>
+                        <textarea id="message" name="message" rows="6" required 
+                                  class="form-input w-full px-4 py-3 rounded-lg resize-none" 
+                                  placeholder="Tell me about your project, opportunity, or just say hello!"></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" 
+                                class="px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability & Interests -->
+    <section class="pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Current Status -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-2xl font-bold mb-6 text-blue-400">Current Status</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                            <span class="text-gray-400">Open to internship opportunities</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-3"></div>
+                            <span class="text-gray-400">Available for freelance projects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                            <span class="text-gray-400">Interested in research collaborations</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Areas of Interest -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-2xl font-bold mb-6 text-blue-400">Areas of Interest</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-blue-600 rounded-full text-sm">Reinforcement Learning</span>
+                        <span class="px-4 py-2 bg-purple-600 rounded-full text-sm">Computer Vision</span>
+                        <span class="px-4 py-2 bg-green-600 rounded-full text-sm">Algorithm Design</span>
+                        <span class="px-4 py-2 bg-yellow-600 rounded-full text-sm">Quantitative Finance</span>
+                        <span class="px-4 py-2 bg-red-600 rounded-full text-sm">Robotics</span>
+                        <span class="px-4 py-2 bg-indigo-600 rounded-full text-sm">NLP</span>
+                        <span class="px-4 py-2 bg-pink-600 rounded-full text-sm">Game AI</span>
+                        <span class="px-4 py-2 bg-teal-600 rounded-full text-sm">Optimization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Time Zone -->
+    <section class="pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border text-center">
+                <h3 class="font-mono text-2xl font-bold mb-6 text-blue-400">Based in Milan, Italy</h3>
+                <p class="text-gray-400 mb-4">
+                    Currently studying at Bocconi University in Milan. I'm in the Central European Time (CET) timezone.
+                </p>
+                <p class="text-sm text-gray-500">
+                    Open to remote opportunities and international collaborations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-500 font-mono">
+                © 2025 Tommaso Vezzoli. Built with passion for AI and machine learning.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate contact methods
+            anime({
+                targets: '.contact-method',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+            
+            // Form submission handling
+            const form = document.getElementById('contact-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Show success message
+                const button = form.querySelector('button[type="submit"]');
+                const originalText = button.textContent;
+                
+                button.textContent = 'Sending...';
+                button.disabled = true;
+                
+                // Simulate form submission (replace with actual endpoint)
+                setTimeout(() => {
+                    button.textContent = 'Message Sent!';
+                    button.style.backgroundColor = '#10b981';
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        form.reset();
+                        button.textContent = originalText;
+                        button.disabled = false;
+                        button.style.backgroundColor = '';
+                    }, 2000);
+                }, 1000);
+            });
+            
+            // Add hover effects to contact cards
+            const contactCards = document.querySelectorAll('.contact-card');
+            contactCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this,
+                        scale: 1.05,
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this,
+                        scale: 1,
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

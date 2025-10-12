@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Tommaso Vezzoli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-blue: #00d4ff;
+            --secondary-cyan: #4ecdc4;
+            --text-light: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+        }
+        
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: black;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-mono text-xl font-bold gradient-text">TV</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="projects.html" class="nav-link text-blue-400">Projects</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white">About</a>
+                    <a href="contact.html" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="font-mono text-5xl md:text-6xl font-bold mb-6 gradient-text">My Projects</h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                A collection of my work in artificial intelligence, machine learning, and software development. 
+                Each project represents a unique challenge and learning experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black" data-filter="ml">
+                    Machine Learning
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black" data-filter="cv">
+                    Computer Vision
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black" data-filter="rl">
+                    Reinforcement Learning
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black" data-filter="algorithms">
+                    Algorithms
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- 21-Brain Project -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="rl ml" data-project="21brain">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-green-400 to-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🧠</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Brain</h3>
+                        <p class="text-gray-400 mb-4">Advanced reinforcement learning agent for Blackjack using Double Q-Learning with card counting strategies and complex decision mechanics.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">Key Features:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• Custom OpenAI Gym environment</li>
+                            <li>• Double Q-Learning implementation</li>
+                            <li>• Hi-Lo card counting system</li>
+                            <li>• Support for doubling, splitting, betting</li>
+                            <li>• Performance evaluation vs Basic Strategy</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">PyTorch</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">OpenAI Gym</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Reinforcement Learning</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">NumPy</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/21-brain" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">May 2025</span>
+                    </div>
+                </div>
+
+                <!-- 21-Eyes Project -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="cv ml" data-project="21eyes">
+                    <div class="mb-4">
+                        <img src="resources/project-21eyes.jpg" alt="21-Eyes Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">21-Eyes</h3>
+                        <p class="text-gray-400 mb-4">Computer vision pipeline for real-time Blackjack card detection using state-of-the-art YOLO models in challenging overlapping scenarios.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">Technical Implementation:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• YOLO object detection architecture</li>
+                            <li>• Custom dataset creation and annotation</li>
+                            <li>• Real-time inference optimization</li>
+                            <li>• Overlapping card detection algorithms</li>
+                            <li>• Performance benchmarking and evaluation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">YOLO</span>
+                        <span class="px-3 py-1 bg-orange-600 rounded-full text-sm">OpenCV</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Computer Vision</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">PyTorch</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/21-eyes" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">May 2025</span>
+                    </div>
+                </div>
+
+                <!-- Sudoku Solver -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="algorithms" data-project="sudoku">
+                    <div class="mb-4">
+                        <img src="resources/project-sudoku.jpg" alt="Sudoku Solver" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Sudoku Solver</h3>
+                        <p class="text-gray-400 mb-4">Constraint Satisfaction Problem solver using advanced backtracking algorithms and constraint propagation techniques for solving complex Sudoku puzzles.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">Algorithmic Approach:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• Constraint propagation (AC-3 algorithm)</li>
+                            <li>• Backtracking with forward checking</li>
+                            <li>• Minimum remaining value heuristic</li>
+                            <li>• Degree heuristic for variable selection</li>
+                            <li>• Performance optimization for hard puzzles</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">C</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Algorithms</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Constraint Satisfaction</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Backtracking</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/Sudoku" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">2024</span>
+                    </div>
+                </div>
+
+                <!-- Wordle Solver -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="algorithms ml" data-project="wordle">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-green-400 to-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">W</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Wordle Solver</h3>
+                        <p class="text-gray-400 mb-4">Entropy-based solver for Wordle using information theory principles, combining letter frequency analysis with positional constraints for optimal guessing strategies.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">Information Theory Approach:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• Shannon entropy calculation for word selection</li>
+                            <li>• Letter frequency analysis and optimization</li>
+                            <li>• Positional constraint propagation</li>
+                            <li>• Adaptive strategy based on feedback</li>
+                            <li>• Performance analysis and statistics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Information Theory</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Algorithms</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Statistics</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/wordle_solver" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">2024</span>
+                    </div>
+                </div>
+
+                <!-- ML Lab Bio -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="ml" data-project="mlbio">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🧬</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">MLLab Bio</h3>
+                        <p class="text-gray-400 mb-4">Machine learning applications in computational biology, focusing on biological data analysis, predictive modeling, and bioinformatics algorithms.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">Biological Applications:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• Protein structure prediction models</li>
+                            <li>• Gene expression analysis</li>
+                            <li>• Sequence alignment algorithms</li>
+                            <li>• Biomarker identification</li>
+                            <li>• Clinical data processing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">scikit-learn</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Biology</span>
+                        <span class="px-3 py-1 bg-orange-600 rounded-full text-sm">Bioinformatics</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/MLLab-Bio" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">2024</span>
+                    </div>
+                </div>
+
+                <!-- NLP Project -->
+                <div class="project-card rounded-xl p-6 glow-border" data-category="ml" data-project="nlp">
+                    <div class="mb-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-indigo-400 to-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                            <span class="text-6xl font-bold text-white">🗣️</span>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">NLP Political Analysis</h3>
+                        <p class="text-gray-400 mb-4">Advanced natural language processing project analyzing political tweets for sentiment analysis, topic modeling, and political bias detection using deep learning techniques.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-blue-400 mb-2">NLP Techniques:</h4>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• BERT-based sentiment analysis</li>
+                            <li>• LDA topic modeling</li>
+                            <li>• Political bias classification</li>
+                            <li>• Named entity recognition</li>
+                            <li>• Social network analysis</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">NLP</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">TensorFlow</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">BERT</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">LDA</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/TommasoVezzoli/nlp-project" target="_blank" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                            View on GitHub →
+                        </a>
+                        <span class="text-xs text-gray-500">2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-500 font-mono">
+                © 2025 Tommaso Vezzoli. Built with passion for AI and machine learning.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Project filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.9, 1],
+                                duration: 500,
+                                easing: 'easeOutQuart'
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: [1, 0],
+                                scale: [1, 0.9],
+                                duration: 300,
+                                easing: 'easeOutQuart',
+                                complete: function() {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+            
+            // Initial animation for project cards
+            anime({
+                targets: '.project-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+</body>
+</html>

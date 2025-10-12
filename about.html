@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Tommaso Vezzoli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-blue: #00d4ff;
+            --secondary-cyan: #4ecdc4;
+            --text-light: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+        }
+        
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--secondary-cyan));
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-mono text-xl font-bold gradient-text">TV</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="projects.html" class="nav-link text-gray-300 hover:text-white">Projects</a>
+                    <a href="about.html" class="nav-link text-blue-400">About</a>
+                    <a href="contact.html" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <div class="lg:col-span-1 text-center lg:text-left">
+                    <img src="resources/avatar.jpg" alt="Tommaso Vezzoli" class="w-48 h-48 rounded-full mx-auto lg:mx-0 mb-6 glow-border">
+                </div>
+                <div class="lg:col-span-2">
+                    <h1 class="font-mono text-5xl md:text-6xl font-bold mb-6 gradient-text">About Me</h1>
+                    <p class="text-xl text-gray-400 leading-relaxed mb-6">
+                        I'm a passionate AI and Machine Learning student at Bocconi University, with a strong foundation in computer science and economics. My journey in technology began with a fascination for how algorithms can solve complex real-world problems.
+                    </p>
+                    <p class="text-lg text-gray-400 leading-relaxed">
+                        Currently pursuing my MSc in Artificial Intelligence, I specialize in reinforcement learning, computer vision, and algorithm design. I'm particularly interested in the intersection of AI and practical applications that can make a meaningful impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Technical Expertise</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Programming Languages -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-2xl font-bold mb-8 text-blue-400">Programming Languages</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Python</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">C</span>
+                                <span class="text-blue-400">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">SQL</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">R</span>
+                                <span class="text-blue-400">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ML Frameworks -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-2xl font-bold mb-8 text-blue-400">ML Frameworks & Tools</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">PyTorch</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">scikit-learn</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">OpenCV</span>
+                                <span class="text-blue-400">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">TensorFlow</span>
+                                <span class="text-blue-400">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Matrix -->
+            <div class="mt-16 bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                <h3 class="font-mono text-2xl font-bold mb-8 text-center text-blue-400">Skills Matrix</h3>
+                <div id="skills-matrix-chart" style="height: 500px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Experience & Research</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Research Assistant -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-xl font-bold mb-4 text-blue-400">Research Assistant</h3>
+                    <p class="text-gray-400 mb-2">Bayesian Learning Lab, BIDSA, Bocconi University</p>
+                    <p class="text-sm text-gray-500 mb-4">2023</p>
+                    <p class="text-gray-400 mb-4">
+                        Conducted comprehensive literature review on stochastic block models and network inference. 
+                        Analyzed Bayesian vs frequentist approaches to modeling latent group structures in complex networks.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Bayesian Statistics</span>
+                        <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">Network Analysis</span>
+                        <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Research</span>
+                    </div>
+                </div>
+
+                <!-- Competitions -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border">
+                    <h3 class="font-mono text-xl font-bold mb-4 text-blue-400">Competitions</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-semibold text-blue-400">Top 20 Finalist - First Ascent Italy</p>
+                            <p class="text-sm text-gray-500">Bending Spoons Tech Challenge 2024</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-blue-400">Participant - Reply Code Challenge</p>
+                            <p class="text-sm text-gray-500">2023</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Competitive Programming</span>
+                        <span class="px-3 py-1 bg-red-600 rounded-full text-sm">Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Interests -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-mono text-4xl font-bold text-center mb-16 gradient-text">Beyond Code</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Volunteering -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border text-center">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="font-mono text-xl font-bold mb-4 text-blue-400">Volunteering</h3>
+                    <p class="text-gray-400">
+                        Active volunteer with Prader-Willi Lombardia Association since 2016, 
+                        supporting events and activities for individuals with Prader-Willi syndrome.
+                    </p>
+                </div>
+
+                <!-- Sports -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border text-center">
+                    <div class="text-4xl mb-4">🎾</div>
+                    <h3 class="font-mono text-xl font-bold mb-4 text-blue-400">Tennis</h3>
+                    <p class="text-gray-400">
+                        Competitive tennis player from 2013-2021. The strategic thinking and 
+                        quick decision-making in tennis parallels my approach to algorithm design.
+                    </p>
+                </div>
+
+                <!-- Languages -->
+                <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 glow-border text-center">
+                    <div class="text-4xl mb-4">🌍</div>
+                    <h3 class="font-mono text-xl font-bold mb-4 text-blue-400">Languages</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><strong>Italian:</strong> Native</p>
+                        <p><strong>English:</strong> Fluent (IELTS 8, C1)</p>
+                        <p><strong>French:</strong> Intermediate (B1)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-500 font-mono">
+                © 2025 Tommaso Vezzoli. Built with passion for AI and machine learning.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize skills matrix chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartDom = document.getElementById('skills-matrix-chart');
+            const myChart = echarts.init(chartDom);
+            
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        return params.name + ': ' + params.value + '%';
+                    }
+                },
+                series: [{
+                    name: 'Skills',
+                    type: 'treemap',
+                    data: [
+                        {
+                            name: 'Machine Learning',
+                            value: 90,
+                            itemStyle: { color: '#00d4ff' },
+                            children: [
+                                { name: 'Reinforcement Learning', value: 88 },
+                                { name: 'Computer Vision', value: 85 },
+                                { name: 'Deep Learning', value: 87 },
+                                { name: 'NLP', value: 80 }
+                            ]
+                        },
+                        {
+                            name: 'Programming',
+                            value: 95,
+                            itemStyle: { color: '#4ecdc4' },
+                            children: [
+                                { name: 'Python', value: 95 },
+                                { name: 'Algorithms', value: 92 },
+                                { name: 'Data Structures', value: 90 },
+                                { name: 'C Programming', value: 80 }
+                            ]
+                        },
+                        {
+                            name: 'Tools & Frameworks',
+                            value: 85,
+                            itemStyle: { color: '#7c3aed' },
+                            children: [
+                                { name: 'PyTorch', value: 90 },
+                                { name: 'scikit-learn', value: 85 },
+                                { name: 'OpenCV', value: 80 },
+                                { name: 'Git', value: 88 }
+                            ]
+                        },
+                        {
+                            name: 'Mathematics',
+                            value: 82,
+                            itemStyle: { color: '#10b981' },
+                            children: [
+                                { name: 'Statistics', value: 85 },
+                                { name: 'Linear Algebra', value: 88 },
+                                { name: 'Calculus', value: 80 },
+                                { name: 'Optimization', value: 82 }
+                            ]
+                        }
+                    ],
+                    label: {
+                        show: true,
+                        formatter: '{b}',
+                        color: '#ffffff',
+                        fontFamily: 'JetBrains Mono'
+                    },
+                    upperLabel: {
+                        show: true,
+                        height: 30,
+                        color: '#ffffff',
+                        fontFamily: 'JetBrains Mono'
+                    },
+                    animationDuration: 1500,
+                    animationEasing: 'cubicOut'
+                }]
+            };
+            
+            myChart.setOption(option);
+            
+            // Responsive chart
+            window.addEventListener('resize', function() {
+                myChart.resize();
+            });
+            
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0%';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 200);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        });
+    </script>
+</body>
+</html>
