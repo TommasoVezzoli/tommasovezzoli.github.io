@@ -211,16 +211,16 @@
                             <span class="text-6xl font-bold text-white">🔢🧩</span>
                         </div>
                         <h3 class="font-mono text-xl font-bold mb-2 text-blue-400">Sudoku Solver</h3>
-                        <p class="text-gray-400 mb-4">Constraint Satisfaction Problem solver using advanced backtracking algorithms and constraint propagation techniques for solving complex Sudoku puzzles.</p>
+                        <p class="text-gray-400 mb-4">Sudoku solver and generator in C that solves the way a person does, with a backtracking fallback, behind a Streamlit interface. Group project with Giulio Pirotta.</p>
                     </div>
                     
                     <div class="mb-4">
                         <h4 class="font-semibold text-blue-400 mb-2">Algorithmic Approach:</h4>
                         <ul class="text-sm text-gray-400 space-y-1">
-                            <li>• Constraint propagation (AC-3 algorithm)</li>
-                            <li>• Backtracking with forward checking</li>
-                            <li>• Minimum remaining value heuristic</li>
-                            <li>• Performance optimization for hard puzzles</li>
+                            <li>• Bitmask candidate sets per cell</li>
+                            <li>• Human techniques: naked and hidden singles, pairs and triples, pointing pairs, X-Wing</li>
+                            <li>• Backtracking fallback when no technique applies</li>
+                            <li>• Generator: random symmetry transformations of seed puzzles at each difficulty level</li>
                         </ul>
                     </div>
                     
@@ -228,7 +228,7 @@
                         <span class="px-3 py-1 bg-blue-600 rounded-full text-sm">C</span>
                         <span class="px-3 py-1 bg-green-600 rounded-full text-sm">Algorithms</span>
                         <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">Constraint Satisfaction</span>
-                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Backtracking</span>
+                        <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm">Streamlit</span>
                     </div>
                     
                     <div class="flex justify-between items-center">
@@ -353,7 +353,7 @@
     <footer class="py-8 border-t border-gray-800">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <p class="text-gray-500 font-mono">
-                © 2025 Tommaso Vezzoli. Built with passion for AI and machine learning.
+                © 2026 Tommaso Vezzoli
             </p>
         </div>
     </footer>
