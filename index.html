@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tommaso Vezzoli</title>
-<meta name="description" content="Tommaso Vezzoli: MSc in Artificial Intelligence at Bocconi, former ML research intern at Airbus. Model compression, computer vision, machine learning.">
+<meta name="description" content="Tommaso Vezzoli: MSc in Artificial Intelligence at Bocconi, former AI research intern at Airbus Defence and Space. Model compression, computer vision, machine learning.">
 <link rel="icon" href="resources/avatar.jpg">
 <style>
   :root {
@@ -75,19 +75,20 @@
     <img src="resources/avatar.jpg" alt="Portrait of Tommaso Vezzoli">
     <div>
       <h1>Tommaso Vezzoli</h1>
-      <p class="tagline">Machine learning, model compression and computer vision. Milan, Italy.</p>
+      <p class="tagline">Machine learning, model compression and computer vision. Based near Milan, Italy.</p>
       <div class="links">
         <a href="mailto:tommy.vezz@gmail.com">Email</a>
         <a href="https://github.com/TommasoVezzoli">GitHub</a>
         <a href="https://www.linkedin.com/in/tommaso-vezzoli-0486b2273/">LinkedIn</a>
+        <a href="resources/Tommaso_Vezzoli_CV.pdf">CV (PDF)</a>
       </div>
     </div>
   </header>
 
   <p>
-    I'm finishing an MSc in Artificial Intelligence at Bocconi University. From April to October 2026
-    I was an ML research intern at Airbus, where I worked on making computer vision models smaller
-    and faster for deployment. My thesis grew out of that work.
+    I'm graduating this December with an MSc in Artificial Intelligence from Bocconi University.
+    From April to October 2026 I was an AI research intern at Airbus Defence and Space, making
+    computer vision models smaller and faster for embedded hardware. My thesis grew out of that work.
   </p>
   <p>
     I'm looking for roles in machine learning engineering and research, especially work on
@@ -97,19 +98,24 @@
   <h2>Experience</h2>
 
   <div class="entry">
-    <div class="entry-head"><h3>ML Research Intern, Airbus</h3><span class="when">Apr 2026 to Oct 2026</span></div>
+    <div class="entry-head"><h3>AI Research Intern, Airbus Defence and Space</h3><span class="when">Apr 2026 to Oct 2026</span></div>
+    <div class="where">Munich, Germany</div>
     <p>
-      Compression of computer vision models: structured pruning of object and keypoint detectors,
-      with closed-form compensation of the pruned networks, and export of the results to ONNX.
+      Compression of CNN and YOLO-based object detection and pose estimation models for deployment
+      on resource-constrained embedded systems. I built structured pruning pipelines in PyTorch and
+      recovered accuracy after pruning with fine-tuning, knowledge distillation and closed-form weight
+      adjustment. On YOLO-NAS-Pose nano this reached about 40% smaller models for about a 2-point drop
+      in accuracy.
     </p>
     <div class="meta">PyTorch · structured pruning · object and pose detection · ONNX</div>
   </div>
 
   <div class="entry">
-    <div class="entry-head"><h3>Research Assistant, Bayesian Learning Lab (BIDSA), Bocconi</h3><span class="when">2023</span></div>
+    <div class="entry-head"><h3>Research Assistant, Bayesian Learning Lab</h3><span class="when">May 2023 to Aug 2023</span></div>
+    <div class="where">BIDSA, Bocconi University, Milan</div>
     <p>
-      Literature review on stochastic block models and network inference, comparing Bayesian and
-      frequentist approaches to latent group structure.
+      Generative models and latent group structure for network inference, comparing Bayesian and
+      frequentist approaches to uncertainty quantification.
     </p>
   </div>
 
@@ -130,6 +136,17 @@
   <h2>Projects</h2>
 
   <div class="entry">
+    <div class="entry-head"><h3>Blackjack AI: <a href="https://github.com/TommasoVezzoli/21-brain">21-brain</a> and <a href="https://github.com/TommasoVezzoli/21-eyes">21-eyes</a></h3><span class="when">Python · PyTorch</span></div>
+    <p>
+      An agent that sees the table and plays the hand. 21-brain trains Double Q-learning agents on a
+      custom Gym environment in four stages (hit and stand, doubling, bet sizing from a Hi-Lo card
+      count, splitting) and compares them with the basic strategy. 21-eyes detects overlapping playing
+      cards with the YOLO family, from a YOLOv1 implementation to YOLOv5 and YOLOv8.
+    </p>
+    <div class="meta">Reinforcement learning · object detection · OpenAI Gym</div>
+  </div>
+
+  <div class="entry">
     <div class="entry-head"><h3><a href="https://github.com/TommasoVezzoli/finance-hub">finance-hub</a></h3><span class="when">Python · TypeScript</span></div>
     <p>
       A self-hosted personal finance dashboard. It syncs bank, broker and PayPal accounts into one
@@ -137,6 +154,16 @@
       machine, with credentials encrypted at rest.
     </p>
     <div class="meta">FastAPI · SQLAlchemy · React · Recharts</div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head"><h3><a href="https://github.com/TommasoVezzoli/hacklab">HackLab: BCG X challenge</a></h3><span class="when">Python</span></div>
+    <p>
+      Customer churn prediction for a telecom company, chosen for a low false-negative rate and
+      interpretability, plus topic modelling and sentiment analysis of customer complaints, in a
+      Streamlit app. Top 3 of 25 university teams.
+    </p>
+    <div class="meta">scikit-learn · pandas · NLP · Streamlit</div>
   </div>
 
   <div class="entry">
@@ -158,15 +185,6 @@
   </div>
 
   <div class="entry">
-    <div class="entry-head"><h3><a href="https://github.com/TommasoVezzoli/21-brain">21-brain</a></h3><span class="when">Python</span></div>
-    <p>
-      Double Q-learning agents for Blackjack on a custom Gym environment, trained in stages to hit,
-      stand, double, split and size bets from a Hi-Lo card count, and compared with the basic strategy.
-    </p>
-    <div class="meta">Reinforcement learning · team project</div>
-  </div>
-
-  <div class="entry">
     <div class="entry-head"><h3><a href="https://github.com/TommasoVezzoli/bioinformatics-project">Prader-Willi / Angelman network model</a></h3><span class="when">Python</span></div>
     <p>
       A Boolean network of the imprinted locus on chromosome 15 behind Prader-Willi and Angelman
@@ -176,28 +194,28 @@
   </div>
 
   <p class="meta" style="margin-top:28px">
-    Team projects from my degree:
-    <a href="https://github.com/TommasoVezzoli/21-eyes">21-eyes</a> (playing-card detection with YOLO),
+    Also on GitHub:
     <a href="https://github.com/TommasoVezzoli/Sudoku">Sudoku</a> (solver and generator in C),
-    <a href="https://github.com/TommasoVezzoli/nlp-project">nlp-project</a> (political tweets and language models),
-    <a href="https://github.com/TommasoVezzoli/MLLab-Bio">MLLab-Bio</a> (predicting TP53 mutations from gene expression).
+    <a href="https://github.com/TommasoVezzoli/nlp-project">nlp-project</a> (Italian political tweets: topics, sentiment and fine-tuned language models),
+    <a href="https://github.com/TommasoVezzoli/MLLab-Bio">MLLab-Bio</a> (predicting TP53 mutations from gene expression),
+    <a href="https://github.com/TommasoVezzoli/credit-risk-pd-model">credit-risk-pd-model</a> (probability-of-default model).
   </p>
 
   <h2>Education</h2>
 
   <div class="entry">
     <div class="entry-head"><h3>MSc in Artificial Intelligence, Bocconi University</h3><span class="when">2024 to 2026</span></div>
-    <div class="where">GPA 29.4 / 30</div>
+    <div class="where">GPA 29.8 / 30 · 110/110 cum laude (December 2026)</div>
   </div>
   <div class="entry">
     <div class="entry-head"><h3>BSc in Economics and Computer Science, Bocconi University</h3><span class="when">2021 to 2024</span></div>
-    <div class="where">110 cum laude · exchange semester at Nova SBE, Lisbon (2023)</div>
+    <div class="where">GPA 29.2 / 30 · 110/110 cum laude · exchange semester at Nova SBE, Lisbon (2023)</div>
   </div>
 
   <h2>Also</h2>
 
   <ul class="plain">
-    <li>Top 20 finalist, Bending Spoons First Ascent Italy (2024).</li>
+    <li>Selected as one of 20 nationwide for Bending Spoons First Ascent Italy (2024).</li>
     <li>Volunteer with the Prader-Willi Lombardia association since 2016.</li>
     <li>Italian (native), English (C1, IELTS 8), French (B1).</li>
   </ul>
